@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini ERP Profesional</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; background-color: #f4f6f8; }
+    header { background-color: #F57C00; color: white; padding: 15px 25px; font-size: 20px; font-weight: bold; }
+    .container { display: flex; min-height: calc(100vh - 60px); }
+    nav { width: 230px; background-color: #2f2f2f; color: white; padding-top: 20px; }
+    nav a { display: block; padding: 12px 20px; color: white; text-decoration: none; font-size: 14px; }
+    nav a:hover { background-color: #444; }
+    main { flex: 1; padding: 25px; }
+    h2, h3 { color: #333; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    input, select, button { padding: 8px; margin: 5px 0; width: 100%; }
+    button { background-color: #F57C00; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { padding: 10px; border-bottom: 1px solid #ddd; font-size: 14px; }
+    th { background-color: #f0f0f0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+  MiniERP<br>
+  <span style="font-size:14px;font-weight:normal;">Sistema para Drop Shipping</span>
+</header>
+
+<div class="container">
+  <nav>
+    <a href="#dashboard">📊 Dashboard</a>
+    <a href="#clientes">👥 Clientes</a>
+    <a href="#productos">📦 Productos (Drop Shipping)</a>
+    <a href="#facturas">🧾 Ventas</a>
+    <a href="#contabilidad">📘 Contabilidad</a>
+  </nav>
+
+  <main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="card">
+      <h2>Panel de Control – Drop Shipping</h2>
+      <div class="grid">
+        <div class="card"><h3>Ingresos</h3><p id="panelIngresos">$0</p></div>
+        <div class="card"><h3>Costos Proveedor</h3><p id="panelCostos">$0</p></div>
+        <div class="card"><h3>Gastos Operativos</h3><p id="panelGastos">$0</p></div>
+        <div class="card"><h3>Saldo en Efectivo</h3><p id="panelSaldo">$0</p></div>
+      </div>
+      <p>
+        Panel financiero con tarjetas de puntuación que permiten monitorear en tiempo real
+        la liquidez y rentabilidad del modelo de negocio de drop shipping.
+      </p>
+    </section>
+
+    <!-- OPTIMIZACIÓN DE ALMACÉN -->
+<section class="card" id="almacen">
+  <h2>Optimización de Almacén y Control de Inventario</h2>
+  <p>
+    Este módulo permite optimizar la gestión del almacén mediante el control por <strong>números de serie</strong>,
+    <strong>lotes</strong> y <strong>embalaje</strong>, enfocado a operaciones de drop shipping y centros de distribución.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Registro de Inventario</h3>
+      <input id="invProducto" placeholder="Producto" />
+      <input id="invSerie" placeholder="Número de serie / Lote" />
+      <input id="invCantidad" type="number" placeholder="Cantidad disponible" />
+      <input id="invMinimo" type="number" placeholder="Stock mínimo" />
+      <button onclick="registrarInventario()">Registrar</button>
+    </div>
+
+    <div class="card">
+      <h3>Indicadores Clave (KPI)</h3>
+      <p>Total productos: <strong id="kpiProductos">0</strong></p>
+      <p>Productos críticos: <strong id="kpiCriticos">0</strong></p>
+      <p>Nivel de servicio: <strong id="kpiServicio">100%</strong></p>
+    </div>
+  </div>
+
+  <h3>Alertas de Reabastecimiento</h3>
+  <table id="tablaAlertas">
+    <tr><th>Producto</th><th>Serie / Lote</th><th>Estado</th></tr>
+  </table>
+
+  <p style="margin-top:15px;">
+    El sistema genera <strong>notificaciones automáticas</strong> cuando el inventario cae por debajo del mínimo,
+    facilitando estrategias como conteos cíclicos, reposición anticipada y reducción de quiebres de stock.
+  </p>
+</section>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="card">
+      <h2>Clientes</h2>
+      <input id="clienteNombre" placeholder="Nombre del cliente" />
+      <input id="clienteEmail" placeholder="Correo electrónico" />
+      <button onclick="agregarCliente()">Agregar cliente</button>
+      <table id="tablaClientes"><tr><th>Nombre</th><th>Email</th></tr></table>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="card">
+      <h2>Productos (Drop Shipping)</h2>
+      <input id="prodNombre" placeholder="Producto" />
+      <input id="prodCosto" type="number" placeholder="Costo proveedor" />
+      <input id="prodPrecio" type="number" placeholder="Precio de venta" />
+      <button onclick="agregarProducto()">Agregar producto</button>
+      <table id="tablaProductos">
+        <tr><th>Producto</th><th>Costo</th><th>Precio</th></tr>
+      </table>
+    </section>
+
+    <!-- VENTAS -->
+    <section id="facturas" class="card">
+      <h2>Registro de Venta</h2>
+      <input id="ventaConcepto" placeholder="Producto vendido" />
+      <input id="ventaIngreso" type="number" placeholder="Ingreso por venta" />
+      <input id="ventaCosto" type="number" placeholder="Costo proveedor" />
+      <button onclick="registrarVenta()">Registrar venta</button>
+    </section>
+
+    <!-- CONTABILIDAD -->
+    <section id="contabilidad" class="card">
+      <h2>Libro Diario – Partida Doble</h2>
+      <table id="libroDiario">
+        <tr><th>Concepto</th><th>Debe</th><th>Haber</th></tr>
+      </table>
+      <h3 id="resultado">Utilidad: $0</h3>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  let ingresos = 0;
+  let costos = 0;
+  let gastos = 0;
+
+  const textos = {
+    es: {
+      dashboard: "Panel de Control – Drop Shipping",
+      clientes: "Clientes",
+      productos: "Productos (Drop Shipping)",
+      ventas: "Registro de Venta",
+      contabilidad: "Libro Diario – Partida Doble"
+    },
+    en: {
+      dashboard: "Dashboard – Drop Shipping",
+      clientes: "Customers",
+      productos: "Products (Drop Shipping)",
+      ventas: "Sales Registration",
+      contabilidad: "Journal – Double Entry"
+    },
+    fr: {
+      dashboard: "Tableau de bord – Drop Shipping",
+      clientes: "Clients",
+      productos: "Produits (Drop Shipping)",
+      ventas: "Enregistrement des ventes",
+      contabilidad: "Journal – Partie double"
+    },
+    pt: {
+      dashboard: "Painel – Drop Shipping",
+      clientes: "Clientes",
+      productos: "Produtos (Drop Shipping)",
+      ventas: "Registro de Vendas",
+      contabilidad: "Livro Diário – Partidas Dobradas"
+    }
+  };
+
+  function toggleMenu() {
+    const menu = document.getElementById('menuConfig');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function cambiarIdioma(idioma) {
+    document.querySelector('#dashboard h2').innerText = textos[idioma].dashboard;
+    document.querySelector('#clientes h2').innerText = textos[idioma].clientes;
+    document.querySelector('#productos h2').innerText = textos[idioma].productos;
+    document.querySelector('#facturas h2').innerText = textos[idioma].ventas;
+    document.querySelector('#contabilidad h2').innerText = textos[idioma].contabilidad;
+    document.getElementById('menuConfig').style.display = 'none';
+  }
+
+  function agregarCliente() {
+    if (!clienteNombre.value || !clienteEmail.value) return alert('Completa datos');
+    tablaClientes.innerHTML += `<tr><td>${clienteNombre.value}</td><td>${clienteEmail.value}</td></tr>`;
+    clienteNombre.value = clienteEmail.value = '';
+  }
+
+  function agregarProducto() {
+    if (!prodNombre.value || !prodCosto.value || !prodPrecio.value) return alert('Datos incompletos');
+    tablaProductos.innerHTML += `<tr><td>${prodNombre.value}</td><td>$${prodCosto.value}</td><td>$${prodPrecio.value}</td></tr>`;
+    prodNombre.value = prodCosto.value = prodPrecio.value = '';
+  }
+
+  function registrarVenta() {
+    const concepto = ventaConcepto.value;
+    const ingreso = Number(ventaIngreso.value);
+    const costo = Number(ventaCosto.value);
+    if (!concepto || !ingreso || !costo) return alert('Datos incompletos');
+
+    ingresos += ingreso;
+    costos += costo;
+
+    libroDiario.innerHTML += `<tr><td>Venta: ${concepto}</td><td></td><td>$${ingreso}</td></tr>`;
+    libroDiario.innerHTML += `<tr><td>Costo proveedor</td><td>$${costo}</td><td></td></tr>`;
+
+    actualizarPanel();
+    ventaConcepto.value = ventaIngreso.value = ventaCosto.value = '';
+  }
+
+  function actualizarPanel() {
+    const utilidad = ingresos - costos - gastos;
+    panelIngresos.innerText = `$${ingresos}`;
+    panelCostos.innerText = `$${costos}`;
+    panelGastos.innerText = `$${gastos}`;
+    panelSaldo.innerText = `$${utilidad}`;
+    resultado.innerText = `Utilidad: $${utilidad}`;
+  }
+</script>
+
+<script>
+  const translations = {
+    es: { title: "ERP de Drop Shipping", import: "Adjuntar archivo" },
+    en: { title: "Drop Shipping ERP", import: "Attach file" },
+    fr: { title: "ERP de Drop Shipping", import: "Joindre un fichier" },
+    pt: { title: "ERP de Drop Shipping", import: "Anexar arquivo" }
+  };
+
+  function setLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.textContent = translations[lang][key];
+    });
+  }
+</script>
+<!-- CONFIGURACIÓN DE IDIOMA -->
+<div class="language-menu">
+  <button class="dots">⋮</button>
+  <div class="language-dropdown">
+    <button onclick="setLanguage('es')">Español</button>
+    <button onclick="setLanguage('en')">English</button>
+    <button onclick="setLanguage('fr')">Français</button>
+    <button onclick="setLanguage('pt')">Português</button>
+  </div>
+</div>
+
+<script>
+const translations = {
+  es: {
+    importTitle: 'Importación y Análisis de Hojas de Cálculo',
+    importBtn: 'Importar archivo'
+  },
+  en: {
+    importTitle: 'Spreadsheet Import and Analysis',
+    importBtn: 'Import file'
+  },
+  fr: {
+    importTitle: 'Importation et Analyse de Feuilles de Calcul',
+    importBtn: 'Importer le fichier'
+  },
+  pt: {
+    importTitle: 'Importação e Análise de Planilhas',
+    importBtn: 'Importar arquivo'
+  }
+};
+
+function setLanguage(lang) {
+  document.querySelectorAll('[data-key]').forEach(el => {
+    el.textContent = translations[lang][el.dataset.key];
+  });
+}
+</script>
+
+<style>
+.language-menu {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+}
+.dots {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+.language-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.language-menu:hover .language-dropdown {
+  display: block;
+}
+.language-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: white;
+  cursor: pointer;
+}
+.language-dropdown button:hover {
+  background: #ffe0b2;
+}
+
+button[onclick="importarCSV()"] {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+</style>
+</body>
+</html>
